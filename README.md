@@ -2,7 +2,21 @@
 
 Opens the `lazydiff` Git diff reviewer in a floating terminal that covers about 90% of the editor. You press a key, review a diff, quit lazydiff, and land back in the buffer you left. It is the glue for the `lazydiff` binary and for other plugins that want a diff reviewer, such as git-gud.vim.
 
-<!-- media: added later from docs/media/CAPTURES.md by the tester and doc-writer -->
+<div align="center" markdown="1">
+
+![The lazydiff modal after :Lazydiff main..feature, with the file tree on the left, a side-by-side diff on the right and the key legend along the bottom](docs/media/modal-open.png)
+
+*`:Lazydiff main..feature` opens lazydiff in a floating terminal*
+
+</div>
+
+<div align="center" markdown="1">
+
+![Opening the modal, pressing Esc to close it, then running :Lazydiff nosuchref, which prints an error](docs/media/modal-open.gif)
+
+*Open the modal, close it with Esc, then try a ref that does not exist*
+
+</div>
 
 ## Requirements
 
@@ -148,6 +162,24 @@ None, apart from the temporary patch file described above.
 ## Troubleshooting
 
 Run `:checkhealth lazydiff`. It checks Neovim, plenary, popup.nvim, git, whether `cmd` is executable, and prints the lazydiff version.
+
+<div align="center" markdown="1">
+
+![The :checkhealth lazydiff report with every check passing, listing the Neovim version, plenary.nvim, popup.nvim, git and the lazydiff path and version](docs/media/checkhealth.png)
+
+*`:checkhealth lazydiff` with everything in order*
+
+</div>
+
+When lazydiff exits with a non-zero code, the modal closes and you get an error message with the last lines it printed:
+
+<div align="center" markdown="1">
+
+![A red error message reading lazydiff exited with code 1, followed by git's ambiguous argument message for nosuchref](docs/media/error-popup.png)
+
+*`:Lazydiff nosuchref` fails and shows what lazydiff printed*
+
+</div>
 
 - "not executable": lazydiff is not on the `PATH` Neovim started with. Set `cmd` to the full path.
 - "not inside a git repository": the modal runs in the current directory unless you pass `cwd`. Pass the repo root from the caller.
