@@ -1,0 +1,77 @@
+*lazydiff.txt*  Run the lazydiff Git diff reviewer in a floating terminal
+
+==============================================================================
+INTRODUCTION                                                        *lazydiff*
+
+lazydiff.vim opens the `lazydiff` terminal UI in a centred floating terminal
+(about 90% of the editor). The modal closes when lazydiff exits. It needs
+Neovim 0.11, plenary.nvim, popup.nvim and the `lazydiff` binary.
+
+==============================================================================
+COMMANDS                                                   *lazydiff-commands*
+
+:Lazydiff [target] [-- paths]                                        *:Lazydiff*
+    Review the work tree, or `target` (a branch, `a..b`, `a...b`).
+
+:LazydiffShow [ref]                                              *:LazydiffShow*
+    Review a commit, `HEAD` by default.
+
+:LazydiffStaged                                                *:LazydiffStaged*
+    Review staged changes.
+
+:LazydiffBranch                                                *:LazydiffBranch*
+    Review the current branch against its upstream or base.
+
+:LazydiffWorktree                                            *:LazydiffWorktree*
+    Review the work tree against HEAD.
+
+:LazydiffClose                                                  *:LazydiffClose*
+    Stop lazydiff and close the modal.
+
+==============================================================================
+LUA API                                                        *lazydiff-api*
+
+require("lazydiff").setup({opts})                              *lazydiff.setup()*
+    Optional and safe to call twice. See |lazydiff-config|.
+
+require("lazydiff").open({spec})                                *lazydiff.open()*
+    {spec} has `mode` ("diff", "show", "staged", "branch", "worktree",
+    "patch"), `target`, `paths`, `cwd` and `stdin` (patch text). Returns true
+    when the modal opened or already shows the same request. A different
+    request replaces the open modal.
+
+require("lazydiff").diff({target}, {paths}, {cwd})              *lazydiff.diff()*
+require("lazydiff").show({ref}, {cwd})                          *lazydiff.show()*
+require("lazydiff").staged({cwd})                             *lazydiff.staged()*
+require("lazydiff").branch({cwd})                             *lazydiff.branch()*
+require("lazydiff").worktree({cwd})                         *lazydiff.worktree()*
+require("lazydiff").patch({file_or_text}, {cwd})              *lazydiff.patch()*
+require("lazydiff").close()                                    *lazydiff.close()*
+require("lazydiff").is_open()                                *lazydiff.is_open()*
+require("lazydiff").toggle({spec})                             *lazydiff.toggle()*
+    Closes when open, otherwise opens with {spec}.
+
+==============================================================================
+CONFIGURATION                                                 *lazydiff-config*
+
+    cmd       "lazydiff"  executable name or path
+    width     0.9         fraction of the editor (<= 1) or cells
+    height    0.9         fraction of the editor (<= 1) or cells
+    border    "rounded"   any nvim_open_win border
+    title     "lazydiff"  start of the float title
+    on_close  nil         fun(code), runs after the modal closed
+
+==============================================================================
+EVENTS                                                        *LazydiffClosed*
+
+`User LazydiffClosed` fires when the modal closes, with `data.code` set to
+the exit code (-1 when the window was closed from outside). Before it,
+`:checktime` runs and gitsigns is refreshed when loaded.
+
+==============================================================================
+HEALTH                                                       *lazydiff-health*
+
+`:checkhealth lazydiff` checks the dependencies and prints the lazydiff
+version.
+
+ vim:tw=78:ts=8:ft=help:norl:

@@ -14,6 +14,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      # popup.nvim is a private repo, so the default token cannot read it.
+      # Add a read-only PAT as the POPUP_TOKEN secret before setting CI_ENABLED.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: hosua/popup.nvim
+          token: ${{ secrets.POPUP_TOKEN }}
+          path: .tests/popup.nvim
       - uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7 # v1
         with:
           neovim: true

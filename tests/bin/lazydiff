@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Stand-in for the lazydiff TUI in headless tests. Writes its argv and cwd to
+# $FAKE_LAZYDIFF_LOG, prints a banner, then waits for "q" and exits 0. With
+# FAKE_LAZYDIFF_FAIL=<code> it prints an error line and exits with that code.
+if [[ ${1:-} == --version ]]; then
+    echo "lazydiff 9.9.9-fake"
+    exit 0
+fi
+if [[ -n ${FAKE_LAZYDIFF_LOG:-} ]]; then
+    {
+        printf 'argv:'
+        printf ' [%s]' "$@"
+        printf '\ncwd: %s\n' "$PWD"
+    } >"${FAKE_LAZYDIFF_LOG}"
+fi
+echo "FAKE LAZYDIFF $*"
+if [[ -n ${FAKE_LAZYDIFF_FAIL:-} ]]; then
+    echo "fatal: bad revision 'nope'"
+    exit "${FAKE_LAZYDIFF_FAIL}"
+fi
+while IFS= read -rsn1 key; do
+    [[ ${key} == q ]] && exit 0
+done
+exit 1
