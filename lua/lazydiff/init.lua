@@ -1,4 +1,4 @@
---- lazydiff.vim: public API.
+--- lazydiff.nvim: public API.
 ---
 --- Runs the lazydiff terminal UI in a centred floating terminal. One modal at
 --- a time: open() while a modal is up focuses it when the request is the same
