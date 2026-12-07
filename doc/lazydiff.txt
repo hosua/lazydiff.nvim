@@ -3,7 +3,7 @@
 ==============================================================================
 INTRODUCTION                                                        *lazydiff*
 
-lazydiff.vim opens the `lazydiff` terminal UI in a centred floating terminal
+lazydiff.nvim opens the `lazydiff` terminal UI in a centred floating terminal
 (about 90% of the editor). The modal closes when lazydiff exits. It needs
 Neovim 0.11, plenary.nvim, popup.nvim and the `lazydiff` binary.
 

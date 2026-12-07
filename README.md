@@ -1,6 +1,6 @@
-# lazydiff.vim
+# lazydiff.nvim
 
-Opens the `lazydiff` Git diff reviewer in a floating terminal that covers about 90% of the editor. You press a key, review a diff, quit lazydiff, and land back in the buffer you left. It is the glue for the `lazydiff` binary and for other plugins that want a diff reviewer, such as git-gud.vim.
+Opens the `lazydiff` Git diff reviewer in a floating terminal that covers about 90% of the editor. You press a key, review a diff, quit lazydiff, and land back in the buffer you left. It is the glue for the `lazydiff` binary and for other plugins that want a diff reviewer, such as git-gud.nvim.
 
 <div align="center" markdown="1">
 
@@ -36,7 +36,7 @@ dev = { path = "~/dev", fallback = true },
 -- lua/plugins/lazydiff.lua
 return {
   {
-    "hosua/lazydiff.vim",
+    "hosua/lazydiff.nvim",
     dev = true,
     cmd = { "Lazydiff", "LazydiffShow", "LazydiffStaged", "LazydiffBranch", "LazydiffWorktree", "LazydiffClose" },
     dependencies = { "nvim-lua/plenary.nvim", "hosua/popup.nvim" },
@@ -118,7 +118,7 @@ Sample configuration that opens a slightly smaller modal and reloads a status li
 
 ```lua
 {
-  "hosua/lazydiff.vim",
+  "hosua/lazydiff.nvim",
   cmd = { "Lazydiff", "LazydiffStaged" },
   opts = {
     width = 0.8,
