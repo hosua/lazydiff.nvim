@@ -3,7 +3,7 @@ local M = {}
 
 function M.check()
   local h = vim.health
-  h.start "lazydiff.vim"
+  h.start "lazydiff.nvim"
   if vim.fn.has "nvim-0.11" == 1 then
     h.ok("Neovim " .. tostring(vim.version()))
   else
